@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>凛花每日 AI 开源情报局 · Rikka AI Radar V1.0</title>
+<style>
+:root{
+  --bg:#101215;--bg2:#1B1F25;--card:#16191D;--card2:#1F242B;
+  --border:rgba(241,242,242,.13);--border-s:rgba(241,242,242,.32);
+  --plate:#2B3037;--signal:#FFFA00;--signal-ink:#0E1013;--snap:cubic-bezier(0.05,0.95,0.15,1);
+  --text:#F1F2F2;--text2:#B5BCC6;--muted:#8C949E;
+  --cyan:#35CDF5;--cyan-bg:rgba(53,205,245,.14);
+  --yellow-bg:rgba(255,250,0,.14);
+  --red:#FF5562;--red-bg:rgba(255,85,98,.15);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
+}
+[data-theme="light"]{
+  --bg:#EBECED;--bg2:#E3E5E8;--card:#F6F6F6;--card2:#FFFFFF;
+  --border:rgba(17,19,23,.14);--border-s:rgba(17,19,23,.34);
+  --plate:#B9BDC2;--text:#111317;--text2:#454B52;--muted:#5C636B;
+  --cyan:#0088AD;--cyan-bg:rgba(0,136,173,.11);
+  --yellow-bg:rgba(255,250,0,.38);
+  --red:#EC3140;--red-bg:rgba(236,49,64,.11);
+}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0 !important}
+html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14.5px;line-height:1.58;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{
+  background-image:linear-gradient(to right,rgba(255,255,255,.032) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.032) 1px,transparent 1px);
+  background-size:44px 44px;background-attachment:fixed;
+}
+[data-theme="light"] body{
+  background-image:linear-gradient(to right,rgba(17,19,23,.055) 1px,transparent 1px),linear-gradient(to bottom,rgba(17,19,23,.055) 1px,transparent 1px);
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none}
+
+.topbar{
+  position:sticky;top:0;z-index:50;border-top:3px solid var(--signal);border-bottom:1px solid var(--border-s);
+  background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);
+}
+.topbar-in{max-width:1240px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-sq{width:30px;height:30px;border:1.5px solid var(--text);display:grid;place-items:center;flex-shrink:0}
+.brand-sq::after{content:"";width:9px;height:9px;background:var(--signal)}
+.brand-name{font-size:15.5px;font-weight:900;letter-spacing:.04em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ver-pill{font-size:10.5px;font-family:var(--mono);font-weight:900;padding:1px 6px;background:var(--signal);color:var(--signal-ink);border:1px solid var(--signal-ink)}
+.brand-sub{font-size:11.5px;color:var(--muted)}
+.top-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn-mini{height:32px;padding:0 11px;border:1px solid var(--border-s);background:var(--card);font-family:var(--mono);font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;transition:all .16s var(--snap);white-space:nowrap}
+.btn-mini:hover{border-color:var(--signal);color:var(--signal)}
+[data-theme="light"] .btn-mini:hover{background:#111317;color:var(--signal);border-color:#111317}
+.btn-star{background:var(--signal);color:var(--signal-ink);border-color:var(--signal-ink)}
+.btn-star:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
+
+.wrap{max-width:1240px;margin:0 auto;padding:22px 20px 60px}
+
+.hero{
+  background:var(--card);border:1px solid var(--border-s);border-left:4px solid var(--signal);
+  box-shadow:6px 6px 0 0 var(--plate);padding:22px 24px;margin-bottom:20px;
+}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.hero-kicker{font-family:var(--mono);font-size:11.5px;color:var(--cyan);letter-spacing:.12em;margin-bottom:5px;font-weight:700}
+.hero-h1{font-size:clamp(22px,3vw,32px);font-weight:900;letter-spacing:-.01em;line-height:1.15}
+.hero-desc{font-size:13.5px;color:var(--text2);margin-top:6px}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.btn-cta{
+  display:inline-flex;align-items:center;gap:8px;padding:10px 18px;
+  background:var(--signal);color:var(--signal-ink);font-weight:900;font-size:13.5px;letter-spacing:.03em;
+  clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,11px 100%,0 calc(100% - 11px));
+  transition:all .16s var(--snap);white-space:nowrap;
+}
+.btn-cta:hover{background:var(--text);color:var(--bg);transform:translateY(-1px)}
+[data-theme="light"] .btn-cta:hover{background:#111317;color:var(--signal)}
+.btn-sec{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 14px;
+  border:1px solid var(--border-s);background:var(--bg);color:var(--text);font-weight:700;font-size:13px;
+  transition:all .16s var(--snap);white-space:nowrap;
+}
+.btn-sec:hover{border-color:var(--signal)}
+
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-top:16px;border-top:1px solid var(--border)}
+.stat{background:var(--bg);border:1px solid var(--border);padding:11px 14px}
+.stat-k{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.stat-v{font-family:var(--mono);font-size:21px;font-weight:900;margin-top:2px;display:flex;align-items:baseline;gap:6px}
+.stat-u{font-size:11.5px;font-weight:500;color:var(--muted)}
+
+.toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:var(--card);border:1px solid var(--border-s);padding:12px 14px;margin-bottom:14px;
+}
+.sec-tabs{display:inline-flex;gap:3px;background:var(--bg);padding:3px;border:1px solid var(--border-s);flex-wrap:wrap}
+.sec-tab{padding:6px 12px;font-size:13px;font-weight:700;color:var(--text2);transition:all .16s var(--snap);white-space:nowrap}
+.sec-tab:hover{color:var(--text)}
+.sec-tab.active{background:var(--signal);color:var(--signal-ink)}
+[data-theme="light"] .sec-tab.active{background:#111317;color:var(--signal)}
+.tool-right{display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex:1;justify-content:flex-end;min-width:220px}
+.search-in{flex:1;min-width:170px;max-width:300px;background:var(--bg);border:1px solid var(--border-s);padding:7px 11px;font-size:13.5px}
+.search-in:focus{outline:none;border-color:var(--signal)}
+.arch-sel{background:var(--bg);border:1px solid var(--border-s);padding:7px 10px;font-family:var(--mono);font-size:12px}
+
+.tag-bar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+.tag-chip{padding:4px 11px;font-size:12.5px;font-weight:700;border:1px solid var(--border-s);background:var(--card);color:var(--text2);transition:all .15s var(--snap)}
+.tag-chip:hover{border-color:var(--signal);color:var(--text)}
+.tag-chip.active{background:var(--cyan-bg);color:var(--cyan);border-color:var(--cyan)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.item-card{
+  background:var(--card);border:1px solid var(--border-s);border-left:3px solid var(--cyan);
+  padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;
+  box-shadow:3px 3px 0 0 color-mix(in srgb,var(--plate) 55%,transparent);transition:transform .16s var(--snap),border-color .16s;
+}
+.item-card:hover{transform:translateY(-2px);border-color:var(--text)}
+.item-card.sec-github{border-left-color:var(--signal)}
+.item-card.sec-models{border-left-color:var(--cyan)}
+.item-card.sec-news{border-left-color:var(--red)}
+
+.ic-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ic-src{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;font-weight:800;color:var(--muted)}
+.sq{width:7px;height:7px;display:inline-block}
+.sq.gh{background:var(--signal);border:1px solid rgba(0,0,0,.3)}
+.sq.md{background:var(--cyan)}
+.sq.nw{background:var(--red)}
+.ic-metric{font-family:var(--mono);font-size:12px;font-weight:800;padding:2px 8px;background:var(--bg);border:1px solid var(--border-s);color:var(--text)}
+.ic-title{font-size:16px;font-weight:800;line-height:1.35;word-break:break-word;margin-top:6px}
+.ic-title a:hover{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+.ic-desc{font-size:13.5px;color:var(--text2);margin-top:7px;word-break:break-word}
+.ic-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.badge{font-size:11.5px;font-weight:700;padding:2px 7px;border:1px solid var(--border-s);background:var(--bg);color:var(--text2)}
+.badge.cat{border-color:var(--cyan);color:var(--cyan);background:var(--cyan-bg)}
+.badge.hi{border-color:var(--signal-ink);background:var(--signal);color:var(--signal-ink)}
+.ic-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.ic-acts{display:flex;gap:6px;flex-wrap:wrap}
+.ic-btn{padding:4px 9px;border:1px solid var(--border-s);background:var(--bg);font-size:11.5px;font-weight:700;color:var(--text2)}
+.ic-btn:hover{border-color:var(--signal);color:var(--text)}
+
+.empty{grid-column:1 / -1;text-align:center;padding:48px 16px;background:var(--card);border:1px solid var(--border-s);color:var(--muted)}
+
+.modal-bd{position:fixed;inset:0;background:rgba(10,12,15,.78);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:200}
+.modal{background:var(--card);border:1px solid var(--text);box-shadow:7px 7px 0 0 var(--plate);width:100%;max-width:620px;max-height:92vh;overflow-y:auto;padding:18px}
+.modal-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--border-s);margin-bottom:14px}
+.poster-preview{width:100%;max-width:540px;display:block;margin:0 auto 14px;border:1px solid var(--border-s)}
+
+.toast-wrap{position:fixed;bottom:18px;right:18px;z-index:300;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--card);border:1px solid var(--text);border-left:4px solid var(--signal);padding:10px 14px;font-size:13px;font-weight:700;box-shadow:4px 4px 0 0 var(--plate)}
+
+.footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--border-s);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.hidden{display:none !important}
+
+@media (max-width:860px){
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .wrap{padding:14px 12px 44px}
+  .topbar-in{padding:10px 12px}
+  .hero{padding:16px 14px}
+  .tool-right{width:100%;justify-content:stretch}
+  .search-in{max-width:none}
+  .sec-tabs{width:100%;justify-content:space-between}
+  .sec-tab{flex:1;text-align:center;padding:6px 5px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-sq"></div>
+      <div>
+        <div class="brand-name">
+          <span>凛花每日 AI 开源情报局</span>
+          <span class="ver-pill">V1.0</span>
+        </div>
+        <div class="brand-sub">Rikka AI Radar · Designed by Rikka · 每日 08:00 / 16:00 / 00:00 自动刷新</div>
+      </div>
+    </div>
+    <div class="top-acts">
+      <a class="btn-mini" href="https://poppypipopapolylrin-prog.github.io/">← 返回凛花主站</a>
+      <a class="btn-mini" href="https://poppypipopapolylrin-prog.github.io/rikka-ip/">IP 检测器</a>
+      <a class="btn-mini btn-star" href="https://github.com/poppypipopapolylrin-prog/rikka-ai-radar" target="_blank" rel="noopener">★ 点个 Star</a>
+      <button class="btn-mini" id="btnTheme">浅色模式</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="hero-kicker" id="heroSlot">正在同步最新一期 AI 情报...</div>
+        <h1 class="hero-h1">全网 AI 开源项目 · 热门模型 · 大厂动态</h1>
+        <p class="hero-desc">由 GitHub Actions 每天北京时间 08:00 / 16:00 / 00:00 全自动抓取公开源，零广告、零服务器收费，支持一键生成群早报。</p>
+      </div>
+      <div class="hero-btns">
+        <button class="btn-cta" id="btnCopyBrief">一键复制群早报 →</button>
+        <button class="btn-sec" id="btnPoster">生成早报长图</button>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-k">本期收录情报</div>
+        <div class="stat-v" id="stTotal">-- <span class="stat-u">条</span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">GitHub 爆火开源</div>
+        <div class="stat-v" id="stGh">-- <span class="stat-u">个项目</span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">开源模型与论文</div>
+        <div class="stat-v" id="stModels">-- <span class="stat-u">项趋势</span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-k">大厂动态与热议</div>
+        <div class="stat-v" id="stNews" style="color:var(--cyan)">-- <span class="stat-u">条快讯</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="toolbar">
+    <div class="sec-tabs" id="secTabs">
+      <button class="sec-tab active" data-sec="all">全部情报</button>
+      <button class="sec-tab" data-sec="github">GitHub 开源</button>
+      <button class="sec-tab" data-sec="models">模型与论文</button>
+      <button class="sec-tab" data-sec="news">大厂与热议</button>
+    </div>
+    <div class="tool-right">
+      <input class="search-in" id="searchInput" placeholder="搜索项目名、模型、关键词...">
+      <select class="arch-sel" id="archiveSelect" aria-label="历史期刊"></select>
+    </div>
+  </section>
+
+  <section class="tag-bar" id="tagBar"></section>
+
+  <section class="grid" id="cardsGrid"></section>
+
+  <footer class="footer">
+    <span>凛花每日 AI 开源情报局 V1.0 · Designed by Rikka</span>
+    <span id="footerTime">数据来源：GitHub / Hugging Face / OpenAI / Google DeepMind / Hacker News</span>
+  </footer>
+</main>
+
+<div class="modal-bd hidden" id="posterModal">
+  <div class="modal">
+    <div class="modal-hd">
+      <strong style="font-size:15.5px">凛花 AI 情报竖版早报长图（2x 高清 PNG）</strong>
+      <button class="btn-mini" id="btnClosePoster">关闭</button>
+    </div>
+    <canvas id="posterCanvas" class="poster-preview"></canvas>
+    <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">
+      <button class="btn-cta" id="btnDownloadPoster">下载 PNG 早报长图</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  const LS_THEME = "rikka_ai_radar_theme";
+  const state = {
+    data: null,
+    archive: [],
+    sec: "all",
+    tag: "全部",
+    q: ""
+  };
+
+  function el(tag, props, children){
+    const n = document.createElement(tag);
+    if (props) {
+      for (const k in props) {
+        const v = props[k];
+        if (v === null || v === undefined || v === false) continue;
+        if (k === "className") n.className = v;
+        else if (k === "text") n.textContent = String(v);
+        else if (k === "style" && typeof v === "object") Object.assign(n.style, v);
+        else if (k.startsWith("on") && typeof v === "function") n.addEventListener(k.slice(2).toLowerCase(), v);
+        else n.setAttribute(k, String(v));
+      }
+    }
+    if (children !== undefined && children !== null) {
+      for (const ch of (Array.isArray(children) ? children : [children])) {
+        if (ch === null || ch === undefined || ch === false) continue;
+        n.appendChild(typeof ch === "string" || typeof ch === "number" ? document.createTextNode(String(ch)) : ch);
+      }
+    }
+    return n;
+  }
+  function clearEl(n){ while (n.firstChild) n.removeChild(n.firstChild); }
+
+  function toast(msg){
+    const w = document.getElementById("toastWrap");
+    while (w.children.length >= 2) w.removeChild(w.firstChild);
+    const t = el("div", { className: "toast", text: msg });
+    w.appendChild(t);
+    setTimeout(() => { if (t.parentNode) t.parentNode.removeChild(t); }, 2800);
+  }
+
+  async function copyText(str, okMsg){
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(str);
+      else {
+        const ta = el("textarea", { style: { position: "fixed", left: "-9999px" } });
+        ta.value = str; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+      }
+      toast(okMsg || "已复制到剪贴板");
+    } catch (_) { toast("复制失败，请手动复制"); }
+  }
+
+  function applyTheme(theme){
+    const t = theme === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t);
+    try { localStorage.setItem(LS_THEME, t); } catch (_) {}
+    document.getElementById("btnTheme").textContent = t === "dark" ? "浅色模式" : "深色模式";
+  }
+
+  function toArr(v){ return Array.isArray(v) ? v : (v ? [String(v)] : []); }
+
+  function getFilteredItems(){
+    if (!state.data || !Array.isArray(state.data.items)) return [];
+    const kw = state.q.toLowerCase();
+    return state.data.items.filter(it => {
+      if (state.sec !== "all" && it.section !== state.sec) return false;
+      const tags = toArr(it.tags);
+      if (state.tag !== "全部" && !tags.includes(state.tag)) return false;
+      if (kw) {
+        const hay = `${it.title} ${it.summary} ${it.summaryZh || ""} ${it.source} ${tags.join(" ")}`.toLowerCase();
+        if (!hay.includes(kw)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderTags(){
+    const bar = document.getElementById("tagBar");
+    clearEl(bar);
+    const counts = new Map();
+    const items = (state.data && state.data.items) || [];
+    for (const it of items) {
+      if (state.sec !== "all" && it.section !== state.sec) continue;
+      for (const tg of toArr(it.tags)) counts.set(tg, (counts.get(tg) || 0) + 1);
+    }
+    const ordered = ["全部", ...Array.from(counts.entries()).sort((a, b) => b[1] - a[1]).map(x => x[0])];
+    if (!ordered.includes(state.tag)) state.tag = "全部";
+    for (const tg of ordered) {
+      const label = tg === "全部" ? "全部领域" : `${tg} (${counts.get(tg)})`;
+      bar.appendChild(el("button", {
+        className: "tag-chip" + (state.tag === tg ? " active" : ""),
+        text: label,
+        onClick: () => { state.tag = tg; renderTags(); renderCards(); }
+      }));
+    }
+  }
+
+  function renderCards(){
+    const grid = document.getElementById("cardsGrid");
+    clearEl(grid);
+    const list = getFilteredItems();
+    if (!list.length) {
+      grid.appendChild(el("div", { className: "empty", text: "当前筛选条件下暂无情报条目，试试切换分类或清空搜索词。" }));
+      return;
+    }
+    for (const it of list) {
+      const sqCls = it.section === "github" ? "gh" : it.section === "models" ? "md" : "nw";
+      const desc = it.summaryZh || it.summary || "";
+      const card = el("article", { className: `item-card sec-${it.section}` }, [
+        el("div", null, [
+          el("div", { className: "ic-top" }, [
+            el("span", { className: "ic-src" }, [
+              el("span", { className: `sq ${sqCls}` }),
+              `${it.source} · ${it.lang || ""}`
+            ]),
+            el("span", { className: "ic-metric", text: it.metric || "NEW" })
+          ]),
+          el("h3", { className: "ic-title" }, [
+            el("a", { href: it.url, target: "_blank", rel: "noopener noreferrer", text: it.title })
+          ]),
+          el("p", { className: "ic-desc", text: desc }),
+          el("div", { className: "ic-tags" }, [
+            ...toArr(it.tags).map(tg => el("span", { className: "badge cat", text: tg })),
+            ...toArr(it.highlights).map(h => el("span", { className: "badge" + (h.includes("爆款") || h.includes("万星") ? " hi" : ""), text: h }))
+          ])
+        ]),
+        el("div", { className: "ic-foot" }, [
+          el("span", { text: it.publishedAt || "今日收录" }),
+          el("div", { className: "ic-acts" }, [
+            el("button", {
+              className: "ic-btn",
+              text: "复制给 AI 精读",
+              onClick: () => copyText(`请用通俗易懂的中文帮我介绍一下这个 AI 项目/动态，说明它是干嘛的、适合什么人用、值不值得关注：\n标题：${it.title}\n简介：${desc}\n链接：${it.url}`, "已复制 AI 精读指令，直接发给 ChatGPT/Gemini 即可！")
+            }),
+            el("a", { className: "ic-btn", href: it.url, target: "_blank", rel: "noopener noreferrer", text: "直达原址 ↗" })
+          ])
+        ])
+      ]);
+      grid.appendChild(card);
+    }
+  }
+
+  function renderHeaderStats(){
+    const d = state.data;
+    if (!d) return;
+    document.getElementById("heroSlot").textContent = `最新更新：${d.updatedAtCst} · ${d.slotLabel || "定时早报"}`;
+    const c = d.counts || {};
+    const setStat = (id, num, u) => {
+      const node = document.getElementById(id);
+      clearEl(node);
+      node.appendChild(document.createTextNode(String(num || 0) + " "));
+      node.appendChild(el("span", { className: "stat-u", text: u }));
+    };
+    setStat("stTotal", c.total, "条");
+    setStat("stGh", c.github, "个项目");
+    setStat("stModels", c.models, "项趋势");
+    setStat("stNews", c.news, "条快讯");
+  }
+
+  function buildGroupBriefText(){
+    const d = state.data;
+    if (!d) return "";
+    const gh = d.items.filter(x => x.section === "github").slice(0, 5);
+    const md = d.items.filter(x => x.section === "models").slice(0, 4);
+    const nw = d.items.filter(x => x.section === "news").slice(0, 4);
+    const lines = [
+      `📡 【凛花每日 AI 开源早报】 ${d.dateCst} ${d.slotLabel || ""}`,
+      `━━━━━━━━━━━━━━━━━━`,
+      `🔥 GitHub 爆火 AI 开源 Top 5：`
+    ];
+    gh.forEach((x, i) => lines.push(`${i + 1}. ${x.title} (${x.metric}) [${toArr(x.tags)[0] || "AI"}]\n   ${x.summaryZh || x.summary}`));
+    lines.push("", `🤗 热门开源模型与论文精选：`);
+    md.forEach((x, i) => lines.push(`${i + 1}. ${x.title} (${x.metric})`));
+    lines.push("", `📰 大厂与极客圈动态：`);
+    nw.forEach((x, i) => lines.push(`${i + 1}. [${x.source}] ${x.title}`));
+    lines.push("", `🔗 完整交互看板：https://poppypipopapolylrin-prog.github.io/rikka-ai-radar/`);
+    return lines.join("\n");
+  }
+
+  function wrapText(ctx, text, maxW, maxLines){
+    const words = Array.from(text || "");
+    const lines = [];
+    let cur = "";
+    for (const ch of words) {
+      if (ctx.measureText(cur + ch).width > maxW) {
+        lines.push(cur);
+        cur = ch;
+        if (lines.length >= maxLines) break;
+      } else cur += ch;
+    }
+    if (cur && lines.length < maxLines) lines.push(cur);
+    return lines;
+  }
+
+  function drawPoster(){
+    const d = state.data;
+    if (!d) return;
+    const canvas = document.getElementById("posterCanvas");
+    const isDark = document.documentElement.getAttribute("data-theme") !== "light";
+    const W = 560, dpr = 2, pad = 24;
+    const gh = d.items.filter(x => x.section === "github").slice(0, 5);
+    const md = d.items.filter(x => x.section === "models").slice(0, 3);
+    const nw = d.items.filter(x => x.section === "news").slice(0, 3);
+    const H = 138 + gh.length * 74 + 44 + md.length * 52 + 44 + nw.length * 52 + 76;
+
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    canvas.style.width = W + "px"; canvas.style.height = H + "px";
+    const ctx = canvas.getContext("2d");
+    ctx.scale(dpr, dpr);
+
+    const bg = isDark ? "#101215" : "#EBECED";
+    const card = isDark ? "#16191D" : "#F6F6F6";
+    const fg = isDark ? "#F1F2F2" : "#111317";
+    const muted = isDark ? "#8C949E" : "#5C636B";
+    const border = isDark ? "rgba(241,242,242,0.18)" : "rgba(17,19,23,0.2)";
+    const cyan = isDark ? "#35CDF5" : "#0088AD";
+    const font = '"PingFang SC","Microsoft YaHei",sans-serif';
+    const mono = 'Consolas,"Courier New",monospace';
+
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#FFFA00"; ctx.fillRect(0, 0, W, 5);
+
+    let y = 26;
+    ctx.fillStyle = "#FFFA00"; ctx.fillRect(pad, y, 88, 22);
+    ctx.fillStyle = "#0E1013"; ctx.font = `bold 11px ${mono}`; ctx.fillText("AI RADAR V1.0", pad + 6, y + 15);
+    ctx.fillStyle = muted; ctx.font = `11.5px ${mono}`; ctx.fillText(d.updatedAtCst, pad + 100, y + 15);
+
+    y += 42;
+    ctx.fillStyle = fg; ctx.font = `900 24px ${font}`; ctx.fillText("凛花每日 AI 开源情报早报", pad, y);
+    y += 22;
+    ctx.fillStyle = cyan; ctx.font = `bold 12px ${mono}`; ctx.fillText(`${d.dateCst} · ${d.slotLabel || ""} · 共收录 ${d.counts.total} 条精选情报`, pad, y);
+
+    const drawSectionHead = (title, col) => {
+      y += 26;
+      ctx.fillStyle = col; ctx.fillRect(pad, y - 10, 8, 8);
+      ctx.fillStyle = fg; ctx.font = `bold 13.5px ${font}`; ctx.fillText(title, pad + 14, y - 1);
+      y += 12;
+    };
+
+    drawSectionHead("GITHUB 爆火 AI 开源项目 TOP 5", "#FFFA00");
+    for (const x of gh) {
+      ctx.fillStyle = card; ctx.fillRect(pad, y, W - pad * 2, 64);
+      ctx.strokeStyle = border; ctx.strokeRect(pad, y, W - pad * 2, 64);
+      ctx.fillStyle = "#FFFA00"; ctx.fillRect(pad, y, 3, 64);
+      ctx.fillStyle = fg; ctx.font = `bold 13px ${mono}`; ctx.fillText(x.title.slice(0, 38), pad + 12, y + 20);
+      ctx.fillStyle = cyan; ctx.font = `bold 11.5px ${mono}`; ctx.textAlign = "right"; ctx.fillText(x.metric, W - pad - 10, y + 20); ctx.textAlign = "left";
+      ctx.fillStyle = muted; ctx.font = `11.5px ${font}`;
+      const ls = wrapText(ctx, x.summaryZh || x.summary, W - pad * 2 - 24, 2);
+      ls.forEach((ln, idx) => ctx.fillText(ln, pad + 12, y + 38 + idx * 16));
+      y += 72;
+    }
+
+    drawSectionHead("HUGGING FACE 开源模型 & 论文精选", cyan);
+    for (const x of md) {
+      ctx.fillStyle = card; ctx.fillRect(pad, y, W - pad * 2, 42);
+      ctx.strokeStyle = border; ctx.strokeRect(pad, y, W - pad * 2, 42);
+      ctx.fillStyle = cyan; ctx.fillRect(pad, y, 3, 42);
+      ctx.fillStyle = fg; ctx.font = `bold 12.5px ${font}`; ctx.fillText(x.title.slice(0, 36), pad + 12, y + 25);
+      ctx.fillStyle = muted; ctx.font = `11px ${mono}`; ctx.textAlign = "right"; ctx.fillText(x.metric, W - pad - 10, y + 25); ctx.textAlign = "left";
+      y += 50;
+    }
+
+    drawSectionHead("AI 大厂动态 & 极客圈热议", "#FF5562");
+    for (const x of nw) {
+      ctx.fillStyle = card; ctx.fillRect(pad, y, W - pad * 2, 42);
+      ctx.strokeStyle = border; ctx.strokeRect(pad, y, W - pad * 2, 42);
+      ctx.fillStyle = "#FF5562"; ctx.fillRect(pad, y, 3, 42);
+      ctx.fillStyle = fg; ctx.font = `bold 12px ${font}`; ctx.fillText(`[${x.source}] ${x.title}`.slice(0, 42), pad + 12, y + 25);
+      y += 50;
+    }
+
+    y += 14;
+    ctx.fillStyle = muted; ctx.font = `11px ${mono}`;
+    ctx.fillText("DESIGNED BY RIKKA · https://poppypipopapolylrin-prog.github.io/rikka-ai-radar/", pad, y);
+  }
+
+  async function loadSnapshot(url){
+    try {
+      const resp = await fetch(url + "?t=" + Date.now(), { cache: "no-store" });
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      state.data = await resp.json();
+      renderHeaderStats();
+      renderTags();
+      renderCards();
+    } catch (e) {
+      const grid = document.getElementById("cardsGrid");
+      clearEl(grid);
+      grid.appendChild(el("div", { className: "empty", text: "情报数据加载失败（若在本地 file:// 打开，请通过 GitHub Pages 或本地 HTTP 服务访问）：" + e.message }));
+    }
+  }
+
+  async function loadArchive(){
+    const sel = document.getElementById("archiveSelect");
+    clearEl(sel);
+    sel.appendChild(el("option", { value: "data/latest.json", text: "最新一期情报" }));
+    try {
+      const resp = await fetch("data/archive.json?t=" + Date.now(), { cache: "no-store" });
+      if (!resp.ok) return;
+      const arr = await resp.json();
+      if (Array.isArray(arr)) {
+        state.archive = arr;
+        for (const a of arr) {
+          sel.appendChild(el("option", { value: a.file, text: `${a.snapshotId} · ${a.slotLabel} (${a.total}条)` }));
+        }
+      }
+    } catch (_) {}
+  }
+
+  function init(){
+    const saved = (() => { try { return localStorage.getItem(LS_THEME); } catch (_) { return null; } })();
+    applyTheme(saved || "dark");
+    document.getElementById("btnTheme").addEventListener("click", () => {
+      applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    document.querySelectorAll(".sec-tab").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".sec-tab").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        state.sec = b.dataset.sec;
+        state.tag = "全部";
+        renderTags();
+        renderCards();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.q = e.target.value.trim();
+      renderCards();
+    });
+    document.getElementById("archiveSelect").addEventListener("change", e => {
+      loadSnapshot(e.target.value);
+    });
+
+    document.getElementById("btnCopyBrief").addEventListener("click", () => {
+      if (!state.data) return;
+      copyText(buildGroupBriefText(), "已复制「凛花 AI 早报」文字版，可直接发群！");
+    });
+    document.getElementById("btnPoster").addEventListener("click", () => {
+      if (!state.data) return;
+      drawPoster();
+      document.getElementById("posterModal").classList.remove("hidden");
+    });
+    document.getElementById("btnClosePoster").addEventListener("click", () => {
+      document.getElementById("posterModal").classList.add("hidden");
+    });
+    document.getElementById("posterModal").addEventListener("click", e => {
+      if (e.target === e.currentTarget) document.getElementById("posterModal").classList.add("hidden");
+    });
+    document.getElementById("btnDownloadPoster").addEventListener("click", () => {
+      const c = document.getElementById("posterCanvas");
+      c.toBlob(blob => {
+        if (!blob) return;
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `rikka-ai-radar-${(state.data && state.data.dateCst) || "today"}.png`;
+        a.click();
+        toast("高清 PNG 早报长图已开始下载");
+      }, "image/png");
+    });
+
+    loadArchive();
+    loadSnapshot("data/latest.json");
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
