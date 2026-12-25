@@ -1,0 +1,42 @@
+name: Update Rikka AI Radar
+
+on:
+  schedule:
+    # 北京时间 (UTC+8) 每日 08:00 / 16:00 / 00:00 自动执行
+    - cron: '0 0,8,16 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Fetch latest AI open-source intelligence
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RIKKA_TRANSLATE_KEY: ${{ secrets.RIKKA_TRANSLATE_KEY }}
+          RIKKA_TRANSLATE_URL: ${{ secrets.RIKKA_TRANSLATE_URL }}
+          RIKKA_TRANSLATE_MODEL: ${{ secrets.RIKKA_TRANSLATE_MODEL }}
+        run: python3 scripts/fetch_ai_radar.py
+
+      - name: Commit updated briefing data
+        run: |
+          git config user.name "Rikka AI Radar Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/latest.json data/archive.json data/snapshots/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore(radar): auto-update AI briefing ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push
+          fi
