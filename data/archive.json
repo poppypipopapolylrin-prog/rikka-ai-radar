@@ -1,5 +1,12 @@
 [
   {
+    "snapshotId": "2026-12-31_0824",
+    "updatedAtCst": "2026-12-31 08:24:22 CST",
+    "slotLabel": "早报 (08:00)",
+    "total": 44,
+    "file": "data/snapshots/2026-12-31_0824.json"
+  },
+  {
     "snapshotId": "2026-12-31_0030",
     "updatedAtCst": "2026-12-31 00:30:51 CST",
     "slotLabel": "早报 (08:00)",

@@ -1,7 +1,7 @@
 {
   "version": "V1.0",
-  "snapshotId": "2026-12-31_0030",
-  "updatedAtCst": "2026-12-31 00:30:51 CST",
+  "snapshotId": "2026-12-31_0824",
+  "updatedAtCst": "2026-12-31 08:24:22 CST",
   "dateCst": "2026-12-31",
   "slotLabel": "早报 (08:00)",
   "scheduleDesc": "每日 08:00 / 16:00 / 00:00 (北京时间) 自动刷新",
@@ -13,47 +13,6 @@
     "news": 12
   },
   "items": [
-    {
-      "id": "gh:NousResearch/hermes-agent",
-      "section": "github",
-      "title": "NousResearch/hermes-agent",
-      "url": "https://github.com/NousResearch/hermes-agent",
-      "summary": "The agent that grows with you",
-      "summaryZh": "",
-      "tags": [
-        "智能体 Agent",
-        "大模型 LLM"
-      ],
-      "highlights": [
-        "万星热门"
-      ],
-      "metric": "★ 278,007",
-      "metricVal": 278007,
-      "lang": "Python",
-      "source": "GitHub",
-      "publishedAt": "2026-12-30 16:29:08"
-    },
-    {
-      "id": "gh:paperclipai/paperclip",
-      "section": "github",
-      "title": "paperclipai/paperclip",
-      "url": "https://github.com/paperclipai/paperclip",
-      "summary": "The open-source app everyone uses to manage agents at work",
-      "summaryZh": "",
-      "tags": [
-        "智能体 Agent",
-        "大模型 LLM"
-      ],
-      "highlights": [
-        "万星热门",
-        "MIT"
-      ],
-      "metric": "★ 125,604",
-      "metricVal": 125604,
-      "lang": "TypeScript",
-      "source": "GitHub",
-      "publishedAt": "2026-12-30 16:30:35"
-    },
     {
       "id": "gh:career-ops-hq/career-ops",
       "section": "github",
@@ -69,18 +28,18 @@
         "万星热门",
         "MIT"
       ],
-      "metric": "★ 91,726",
-      "metricVal": 91726,
+      "metric": "★ 91,793",
+      "metricVal": 91793,
       "lang": "JavaScript",
       "source": "GitHub",
-      "publishedAt": "2026-12-30 16:29:28"
+      "publishedAt": "2026-12-31 00:19:58"
     },
     {
-      "id": "gh:HKUDS/nanobot",
+      "id": "gh:unslothai/unsloth",
       "section": "github",
-      "title": "HKUDS/nanobot",
-      "url": "https://github.com/HKUDS/nanobot",
-      "summary": "Your lightweight open-source personal agent.",
+      "title": "unslothai/unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "summary": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
       "summaryZh": "",
       "tags": [
         "智能体 Agent",
@@ -88,63 +47,103 @@
       ],
       "highlights": [
         "万星热门",
-        "MIT"
+        "Apache-2.0"
       ],
-      "metric": "★ 51,091",
-      "metricVal": 51091,
+      "metric": "★ 86,001",
+      "metricVal": 86001,
       "lang": "Python",
       "source": "GitHub",
-      "publishedAt": "2026-12-30 16:28:59"
+      "publishedAt": "2026-12-31 00:24:06"
     },
     {
-      "id": "gh:MoonshotAI/kimi-code",
+      "id": "gh:BitterSecurity/Decepticon",
       "section": "github",
-      "title": "MoonshotAI/kimi-code",
-      "url": "https://github.com/MoonshotAI/kimi-code",
-      "summary": "Kimi Code CLI — The Starting Point for Next-Gen Agents",
+      "title": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "summary": "Autonomous Hacking Agent for Red Team",
       "summaryZh": "",
       "tags": [
         "智能体 Agent",
-        "AI 编程"
+        "大模型 LLM"
       ],
       "highlights": [
-        "千星精选",
-        "MIT"
+        "万星热门",
+        "Apache-2.0"
       ],
-      "metric": "★ 8,527",
-      "metricVal": 8527,
+      "metric": "★ 32,079",
+      "metricVal": 32079,
+      "lang": "Python",
+      "source": "GitHub",
+      "publishedAt": "2026-12-31 00:24:09"
+    },
+    {
+      "id": "gh:QwenLM/qwen-code",
+      "section": "github",
+      "title": "QwenLM/qwen-code",
+      "url": "https://github.com/QwenLM/qwen-code",
+      "summary": "Open-source AI coding agent for terminal, IDE, desktop, browser & chat — MCP, subagents, skills, multi-model (OpenAI/Anthropic/Gemini/Qwen) & SDK.",
+      "summaryZh": "",
+      "tags": [
+        "智能体 Agent",
+        "大模型 LLM"
+      ],
+      "highlights": [
+        "万星热门",
+        "Apache-2.0"
+      ],
+      "metric": "★ 31,713",
+      "metricVal": 31713,
       "lang": "TypeScript",
       "source": "GitHub",
-      "publishedAt": "2026-12-30 16:28:57"
+      "publishedAt": "2026-12-31 00:24:00"
     },
     {
-      "id": "gh:yetone/alma",
+      "id": "gh:BuilderIO/agent-native",
       "section": "github",
-      "title": "yetone/alma",
-      "url": "https://github.com/yetone/alma",
-      "summary": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
+      "title": "BuilderIO/agent-native",
+      "url": "https://github.com/BuilderIO/agent-native",
+      "summary": "Apps that adapt to every person",
+      "summaryZh": "",
+      "tags": [
+        "智能体 Agent"
+      ],
+      "highlights": [
+        "千星精选",
+        "MIT"
+      ],
+      "metric": "★ 7,906",
+      "metricVal": 7906,
+      "lang": "TypeScript",
+      "source": "GitHub",
+      "publishedAt": "2026-12-31 00:23:10"
+    },
+    {
+      "id": "gh:expo/exact",
+      "section": "github",
+      "title": "expo/exact",
+      "url": "https://github.com/expo/exact",
+      "summary": "Agent Native, Rust based, high performance way to build apps on web, iOS, macOS, Android, Linux and other platforms.",
       "summaryZh": "",
       "tags": [
         "智能体 Agent",
         "AI 编程"
       ],
       "highlights": [
-        "近期新晋爆款",
         "千星精选",
         "MIT"
       ],
-      "metric": "★ 8,241",
-      "metricVal": 8241,
-      "lang": "Go",
+      "metric": "★ 6,587",
+      "metricVal": 6587,
+      "lang": "Rust",
       "source": "GitHub",
-      "publishedAt": "2026-12-30 16:30:31"
+      "publishedAt": "2026-12-31 00:24:12"
     },
     {
-      "id": "gh:future-agi/future-agi",
+      "id": "gh:strukto-ai/mirage",
       "section": "github",
-      "title": "future-agi/future-agi",
-      "url": "https://github.com/future-agi/future-agi",
-      "summary": "Open-source, end-to-end platform for evaluating, observing, and improving LLM and AI agent applications. Tracing · Evals · Simulations · Datasets · Gateway · Guardrails. Self-hostable. Apache 2.0.",
+      "title": "strukto-ai/mirage",
+      "url": "https://github.com/strukto-ai/mirage",
+      "summary": "A virtual terminal and virtual filesystem for AI agents. Mount S3, Google Drive, Slack, Gmail, GitHub and databases as files and run bash over them, in Python or TypeScript.",
       "summaryZh": "",
       "tags": [
         "智能体 Agent",
@@ -154,11 +153,11 @@
         "千星精选",
         "Apache-2.0"
       ],
-      "metric": "★ 8,138",
-      "metricVal": 8138,
-      "lang": "Python",
+      "metric": "★ 4,090",
+      "metricVal": 4090,
+      "lang": "TypeScript",
       "source": "GitHub",
-      "publishedAt": "2026-12-30 16:27:58"
+      "publishedAt": "2026-12-31 00:20:15"
     },
     {
       "id": "gh:PycKamil/skyfall",
@@ -176,18 +175,60 @@
         "千星精选",
         "MIT"
       ],
-      "metric": "★ 3,390",
-      "metricVal": 3390,
+      "metric": "★ 3,411",
+      "metricVal": 3411,
       "lang": "Swift",
       "source": "GitHub",
-      "publishedAt": "2026-12-30 13:12:17"
+      "publishedAt": "2026-12-30 17:01:23"
     },
     {
-      "id": "gh:relaticle/relaticle",
+      "id": "gh:bex-co/bex",
       "section": "github",
-      "title": "relaticle/relaticle",
-      "url": "https://github.com/relaticle/relaticle",
-      "summary": "Open-source CRM your AI agents can read and update: companies, people, opportunities, tasks and notes. REST API, self-hosted or cloud.",
+      "title": "bex-co/bex",
+      "url": "https://github.com/bex-co/bex",
+      "summary": "The open-source Render alternative — AI-native. Git push → build → deploy on your own infrastructure; agents are first-class users.",
+      "summaryZh": "",
+      "tags": [
+        "智能体 Agent",
+        "画图与视频"
+      ],
+      "highlights": [
+        "千星精选",
+        "Apache-2.0"
+      ],
+      "metric": "★ 3,061",
+      "metricVal": 3061,
+      "lang": "Go",
+      "source": "GitHub",
+      "publishedAt": "2026-12-31 00:23:31"
+    },
+    {
+      "id": "gh:0xsline/awesome-deepseek-harness",
+      "section": "github",
+      "title": "0xsline/awesome-deepseek-harness",
+      "url": "https://github.com/0xsline/awesome-deepseek-harness",
+      "summary": "DeepSeek Harness (DSH) ecosystem: curated plugins, tools, and infrastructure from dsh-external/hub and the public dsh-plugin topic.",
+      "summaryZh": "",
+      "tags": [
+        "智能体 Agent",
+        "大模型 LLM"
+      ],
+      "highlights": [
+        "千星精选",
+        "CC0-1.0"
+      ],
+      "metric": "★ 1,460",
+      "metricVal": 1460,
+      "lang": "Python",
+      "source": "GitHub",
+      "publishedAt": "2026-12-31 00:19:52"
+    },
+    {
+      "id": "gh:agentrq/agentrq",
+      "section": "github",
+      "title": "agentrq/agentrq",
+      "url": "https://github.com/agentrq/agentrq",
+      "summary": "AgentRQ - Multi-tenant software factory with builtin project management, intake hooks, scheduled tasks, workflows, self-learning loops, authn, authz and other addons that works with your favorite agents like claude code…",
       "summaryZh": "",
       "tags": [
         "智能体 Agent",
@@ -197,32 +238,11 @@
         "千星精选",
         "AGPL-3.0"
       ],
-      "metric": "★ 1,990",
-      "metricVal": 1990,
-      "lang": "PHP",
+      "metric": "★ 1,231",
+      "metricVal": 1231,
+      "lang": "Go",
       "source": "GitHub",
-      "publishedAt": "2026-12-30 16:27:36"
-    },
-    {
-      "id": "gh:hridaya423/kelvin",
-      "section": "github",
-      "title": "hridaya423/kelvin",
-      "url": "https://github.com/hridaya423/kelvin",
-      "summary": "PCB design, reimagined. A free, open-source PCB design tool in Rust that opens and saves KiCad 10 projects, with an MCP server for AI agents.",
-      "summaryZh": "",
-      "tags": [
-        "智能体 Agent",
-        "大模型 LLM"
-      ],
-      "highlights": [
-        "千星精选",
-        "GPL-3.0"
-      ],
-      "metric": "★ 1,309",
-      "metricVal": 1309,
-      "lang": "Rust",
-      "source": "GitHub",
-      "publishedAt": "2026-12-30 16:27:45"
+      "publishedAt": "2026-12-31 00:22:16"
     },
     {
       "id": "gh:zeeekh35k/deepseek-pojia",
@@ -237,31 +257,11 @@
       "highlights": [
         "近期新晋爆款"
       ],
-      "metric": "★ 968",
-      "metricVal": 968,
+      "metric": "★ 969",
+      "metricVal": 969,
       "lang": "Python",
       "source": "GitHub",
       "publishedAt": "2026-12-27 03:39:44"
-    },
-    {
-      "id": "gh:Vigil-SOC/vigil",
-      "section": "github",
-      "title": "Vigil-SOC/vigil",
-      "url": "https://github.com/Vigil-SOC/vigil",
-      "summary": "Open-source agentic AI SOC with a human on the loop. Agents triage, investigate and hunt over MCP; an autonomous SOC daemon works new findings, and outside action waits for a person. Each run writes an append-only ledge…",
-      "summaryZh": "",
-      "tags": [
-        "智能体 Agent",
-        "AI 编程"
-      ],
-      "highlights": [
-        "Apache-2.0"
-      ],
-      "metric": "★ 912",
-      "metricVal": 912,
-      "lang": "Python",
-      "source": "GitHub",
-      "publishedAt": "2026-12-30 16:30:34"
     },
     {
       "id": "gh:oy-ai/konyok",
@@ -278,31 +278,30 @@
         "近期新晋爆款",
         "Apache-2.0"
       ],
-      "metric": "★ 809",
-      "metricVal": 809,
+      "metric": "★ 814",
+      "metricVal": 814,
       "lang": "Rust",
       "source": "GitHub",
-      "publishedAt": "2026-12-30 11:05:52"
+      "publishedAt": "2026-12-30 21:47:39"
     },
     {
-      "id": "gh:gmidave/ai-motion-studio",
+      "id": "gh:hawerjamon/gpt-pojia",
       "section": "github",
-      "title": "gmidave/ai-motion-studio",
-      "url": "https://github.com/gmidave/ai-motion-studio",
-      "summary": "all-in-one AI motion graphics & 3D studio toolkit; 38 open-source video, 3D, CAD, voice & audio tools wired for coding agents. By @GMIDave",
+      "title": "hawerjamon/gpt-pojia",
+      "url": "https://github.com/hawerjamon/gpt-pojia",
+      "summary": "GPT破甲：GPT 系破甲提示词包（多版本）、测试包 + 回归集、一键部署 / 回滚，v4.2.0，自测 100% 通过，实时最新版 + 内测版（免费）。",
       "summaryZh": "",
       "tags": [
-        "智能体 Agent",
-        "AI 编程"
+        "大模型 LLM"
       ],
       "highlights": [
         "近期新晋爆款"
       ],
-      "metric": "★ 713",
-      "metricVal": 713,
-      "lang": "Shell",
+      "metric": "★ 582",
+      "metricVal": 582,
+      "lang": "Python",
       "source": "GitHub",
-      "publishedAt": "2026-12-26 16:44:26"
+      "publishedAt": "2026-12-27 03:38:43"
     },
     {
       "id": "hf-m:TelegramMessenger/TinyASR",
@@ -319,31 +318,11 @@
         "开源模型",
         "automatic-speech-recognition"
       ],
-      "metric": "♥ 2,709",
-      "metricVal": 2709,
+      "metric": "♥ 3,069",
+      "metricVal": 3069,
       "lang": "HF Model",
       "source": "Hugging Face",
       "publishedAt": "2026-12-17 03:48:21"
-    },
-    {
-      "id": "hf-m:zai-org/GLM-5.4",
-      "section": "models",
-      "title": "zai-org/GLM-5.4",
-      "url": "https://huggingface.co/zai-org/GLM-5.4",
-      "summary": "Hugging Face 热门趋势模型 · 任务类型：text-generation · 近期下载 23,342 次",
-      "summaryZh": "Hugging Face 热门趋势模型 · 任务类型：text-generation · 近期下载 23,342 次",
-      "tags": [
-        "大模型 LLM"
-      ],
-      "highlights": [
-        "开源模型",
-        "text-generation"
-      ],
-      "metric": "♥ 1,389",
-      "metricVal": 1389,
-      "lang": "HF Model",
-      "source": "Hugging Face",
-      "publishedAt": "2026-12-01 12:44:53"
     },
     {
       "id": "hf-m:FermionResearch/Neutrino-2",
@@ -360,11 +339,52 @@
         "开源模型",
         "text-generation"
       ],
-      "metric": "♥ 1,090",
-      "metricVal": 1090,
+      "metric": "♥ 1,166",
+      "metricVal": 1166,
       "lang": "HF Model",
       "source": "Hugging Face",
       "publishedAt": "2026-12-23 13:48:21"
+    },
+    {
+      "id": "hf-m:openbmb/MiniCPM-o-5_5",
+      "section": "models",
+      "title": "openbmb/MiniCPM-o-5_5",
+      "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+      "summary": "Hugging Face 热门趋势模型 · 任务类型：any-to-any · 近期下载 702 次",
+      "summaryZh": "Hugging Face 热门趋势模型 · 任务类型：any-to-any · 近期下载 702 次",
+      "tags": [
+        "大模型 LLM",
+        "画图与视频"
+      ],
+      "highlights": [
+        "开源模型",
+        "any-to-any"
+      ],
+      "metric": "♥ 726",
+      "metricVal": 726,
+      "lang": "HF Model",
+      "source": "Hugging Face",
+      "publishedAt": "2026-12-28 07:14:29"
+    },
+    {
+      "id": "hf-m:zai-org/GLM-5.4",
+      "section": "models",
+      "title": "zai-org/GLM-5.4",
+      "url": "https://huggingface.co/zai-org/GLM-5.4",
+      "summary": "Hugging Face 热门趋势模型 · 任务类型：text-generation · 近期下载 23,342 次",
+      "summaryZh": "Hugging Face 热门趋势模型 · 任务类型：text-generation · 近期下载 23,342 次",
+      "tags": [
+        "大模型 LLM"
+      ],
+      "highlights": [
+        "开源模型",
+        "text-generation"
+      ],
+      "metric": "♥ 1,424",
+      "metricVal": 1424,
+      "lang": "HF Model",
+      "source": "Hugging Face",
+      "publishedAt": "2026-12-01 12:44:53"
     },
     {
       "id": "hf-m:Qwen/Qwen4-35B-A3B",
@@ -381,8 +401,8 @@
         "开源模型",
         "image-text-to-text"
       ],
-      "metric": "♥ 12,422",
-      "metricVal": 12422,
+      "metric": "♥ 12,488",
+      "metricVal": 12488,
       "lang": "HF Model",
       "source": "Hugging Face",
       "publishedAt": "2026-12-03 02:45:46"
@@ -402,53 +422,11 @@
         "开源模型",
         "image-text-to-text"
       ],
-      "metric": "♥ 2,470",
-      "metricVal": 2470,
+      "metric": "♥ 2,531",
+      "metricVal": 2531,
       "lang": "HF Model",
       "source": "Hugging Face",
       "publishedAt": "2026-12-10 21:32:05"
-    },
-    {
-      "id": "hf-m:openbmb/MiniCPM-o-5_5",
-      "section": "models",
-      "title": "openbmb/MiniCPM-o-5_5",
-      "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
-      "summary": "Hugging Face 热门趋势模型 · 任务类型：any-to-any · 近期下载 702 次",
-      "summaryZh": "Hugging Face 热门趋势模型 · 任务类型：any-to-any · 近期下载 702 次",
-      "tags": [
-        "大模型 LLM",
-        "画图与视频"
-      ],
-      "highlights": [
-        "开源模型",
-        "any-to-any"
-      ],
-      "metric": "♥ 622",
-      "metricVal": 622,
-      "lang": "HF Model",
-      "source": "Hugging Face",
-      "publishedAt": "2026-12-28 07:14:29"
-    },
-    {
-      "id": "hf-m:neuphonic/neutts-mini-1",
-      "section": "models",
-      "title": "neuphonic/neutts-mini-1",
-      "url": "https://huggingface.co/neuphonic/neutts-mini-1",
-      "summary": "Hugging Face 热门趋势模型 · 任务类型：text-to-speech · 近期下载 19,390 次",
-      "summaryZh": "Hugging Face 热门趋势模型 · 任务类型：text-to-speech · 近期下载 19,390 次",
-      "tags": [
-        "AI 编程",
-        "语音与音频"
-      ],
-      "highlights": [
-        "开源模型",
-        "text-to-speech"
-      ],
-      "metric": "♥ 874",
-      "metricVal": 874,
-      "lang": "HF Model",
-      "source": "Hugging Face",
-      "publishedAt": "2026-12-15 14:57:55"
     },
     {
       "id": "hf-m:sand-ai/MAGI-2",
@@ -465,11 +443,32 @@
         "开源模型",
         "text-to-video"
       ],
-      "metric": "♥ 573",
-      "metricVal": 573,
+      "metric": "♥ 622",
+      "metricVal": 622,
       "lang": "HF Model",
       "source": "Hugging Face",
       "publishedAt": "2026-12-20 10:55:29"
+    },
+    {
+      "id": "hf-m:neuphonic/neutts-mini-1",
+      "section": "models",
+      "title": "neuphonic/neutts-mini-1",
+      "url": "https://huggingface.co/neuphonic/neutts-mini-1",
+      "summary": "Hugging Face 热门趋势模型 · 任务类型：text-to-speech · 近期下载 19,390 次",
+      "summaryZh": "Hugging Face 热门趋势模型 · 任务类型：text-to-speech · 近期下载 19,390 次",
+      "tags": [
+        "AI 编程",
+        "语音与音频"
+      ],
+      "highlights": [
+        "开源模型",
+        "text-to-speech"
+      ],
+      "metric": "♥ 915",
+      "metricVal": 915,
+      "lang": "HF Model",
+      "source": "Hugging Face",
+      "publishedAt": "2026-12-15 14:57:55"
     },
     {
       "id": "hf-m:mistralai/NemoChonk-Nano-95B-A7B-Preview",
@@ -486,8 +485,8 @@
         "开源模型",
         "image-text-to-text"
       ],
-      "metric": "♥ 3,220",
-      "metricVal": 3220,
+      "metric": "♥ 3,256",
+      "metricVal": 3256,
       "lang": "HF Model",
       "source": "Hugging Face",
       "publishedAt": "2026-12-16 13:29:19"
@@ -507,11 +506,72 @@
         "开源模型",
         "image-text-to-text"
       ],
-      "metric": "♥ 710",
-      "metricVal": 710,
+      "metric": "♥ 736",
+      "metricVal": 736,
       "lang": "HF Model",
       "source": "Hugging Face",
       "publishedAt": "2026-12-22 12:27:47"
+    },
+    {
+      "id": "hf-p:2612.43775",
+      "section": "models",
+      "title": "DesignX: Coding and Generation for Recommendation-Based Visual Design",
+      "url": "https://huggingface.co/papers/2612.43775",
+      "summary": "Despite recent advances in AI visual generation, professional design still faces two challenges: enabling non-experts to create professional-quality designs and converting raster images into unified, editable representations of r…",
+      "summaryZh": "",
+      "tags": [
+        "AI 编程",
+        "画图与视频"
+      ],
+      "highlights": [
+        "每日论文",
+        "arXiv:2612.43775"
+      ],
+      "metric": "▲ 11",
+      "metricVal": 11,
+      "lang": "Paper",
+      "source": "HF Papers",
+      "publishedAt": "2026-12-26 19:00:00"
+    },
+    {
+      "id": "hf-p:2612.45362",
+      "section": "models",
+      "title": "Astreon: Sensor-Agnostic Self-Supervised Learning for Multi-Band Astronomical Imaging",
+      "url": "https://huggingface.co/papers/2612.45362",
+      "summary": "Astronomical surveys observe the sky at different wavelengths, spatial resolutions, and depths. These differences complicate the transfer of learned representations across instruments, particularly for models that assume a fixed…",
+      "summaryZh": "",
+      "tags": [
+        "AI 综合"
+      ],
+      "highlights": [
+        "每日论文",
+        "arXiv:2612.45362"
+      ],
+      "metric": "▲ 4",
+      "metricVal": 4,
+      "lang": "Paper",
+      "source": "HF Papers",
+      "publishedAt": "2026-12-27 19:00:00"
+    },
+    {
+      "id": "hf-p:2612.45578",
+      "section": "models",
+      "title": "MapNavBench: Diagnosing Navigation with Vision-Language Models under Map-to-World Gaps",
+      "url": "https://huggingface.co/papers/2612.45578",
+      "summary": "Can a robot navigate Disneyland with only a visitor map, or locate victims after an earthquake using a map from before? Maps made for people, such as visitor maps, floor plans and hand-drawn sketches, could let a robot reach a na…",
+      "summaryZh": "",
+      "tags": [
+        "画图与视频"
+      ],
+      "highlights": [
+        "每日论文",
+        "arXiv:2612.45578"
+      ],
+      "metric": "▲ 2",
+      "metricVal": 2,
+      "lang": "Paper",
+      "source": "HF Papers",
+      "publishedAt": "2026-12-27 19:00:00"
     },
     {
       "id": "hf-p:2606.31093",
@@ -549,8 +609,8 @@
         "每日论文",
         "arXiv:2612.46239"
       ],
-      "metric": "▲ 9",
-      "metricVal": 9,
+      "metric": "▲ 10",
+      "metricVal": 10,
       "lang": "Paper",
       "source": "HF Papers",
       "publishedAt": "2026-12-28 19:00:00"
@@ -570,8 +630,8 @@
         "每日论文",
         "arXiv:2612.41409"
       ],
-      "metric": "▲ 10",
-      "metricVal": 10,
+      "metric": "▲ 12",
+      "metricVal": 12,
       "lang": "Paper",
       "source": "HF Papers",
       "publishedAt": "2026-12-23 19:00:00"
@@ -619,69 +679,7 @@
       "publishedAt": "2026-12-28 19:00:00"
     },
     {
-      "id": "hf-p:2612.39754",
-      "section": "models",
-      "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
-      "url": "https://huggingface.co/papers/2612.39754",
-      "summary": "Web agents now book, buy, and post for users on real websites, but doing everything a user asks can harm other people. Booking five restaurants for a user who will visit only one leaves four tables empty, while just refusing the…",
-      "summaryZh": "",
-      "tags": [
-        "智能体 Agent"
-      ],
-      "highlights": [
-        "每日论文",
-        "arXiv:2612.39754"
-      ],
-      "metric": "▲ 5",
-      "metricVal": 5,
-      "lang": "Paper",
-      "source": "HF Papers",
-      "publishedAt": "2026-12-23 19:00:00"
-    },
-    {
-      "id": "hf-p:2612.43639",
-      "section": "models",
-      "title": "PointmapVLA: Scaling Robot Learning with Robot-Centric Pointmaps",
-      "url": "https://huggingface.co/papers/2612.43639",
-      "summary": "Vision-language-action models (VLAs) often struggle with precise manipulation because image observations do not directly provide the metric 3D geometry of the physical environment. We introduce PointmapVLA, the first VLA pretrain…",
-      "summaryZh": "",
-      "tags": [
-        "AI 编程",
-        "画图与视频"
-      ],
-      "highlights": [
-        "每日论文",
-        "arXiv:2612.43639"
-      ],
-      "metric": "▲ 1",
-      "metricVal": 1,
-      "lang": "Paper",
-      "source": "HF Papers",
-      "publishedAt": "2026-12-26 19:00:00"
-    },
-    {
-      "id": "hf-p:2612.46990",
-      "section": "models",
-      "title": "Hidden in the Picture: Can Agents Secretly Communicate Through Images?",
-      "url": "https://huggingface.co/papers/2612.46990",
-      "summary": "Agents built on vision-language models (VLMs) can generate images by writing graphics code and interpret images produced by other agents. We analyse whether such agents can secretly communicate through images without a pre-agreed…",
-      "summaryZh": "",
-      "tags": [
-        "智能体 Agent",
-        "AI 编程"
-      ],
-      "highlights": [
-        "每日论文",
-        "arXiv:2612.46990"
-      ],
-      "metric": "▲ 7",
-      "metricVal": 7,
-      "lang": "Paper",
-      "source": "HF Papers",
-      "publishedAt": "2026-12-28 19:00:00"
-    },
-    {
-      "id": "rss:OpenAI:d2e20fbd",
+      "id": "rss:OpenAI:acb8712a",
       "section": "news",
       "title": "Animating worlds",
       "url": "https://openai.com/index/animating-worlds",
@@ -701,7 +699,7 @@
       "publishedAt": "Wed, 23 Dec 2026 00:00:00"
     },
     {
-      "id": "rss:OpenAI:66fa6196",
+      "id": "rss:OpenAI:64b19de5",
       "section": "news",
       "title": "A Sonnet for Another Machine",
       "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
@@ -721,7 +719,7 @@
       "publishedAt": "Wed, 23 Dec 2026 00:00:00"
     },
     {
-      "id": "rss:OpenAI:18be835",
+      "id": "rss:OpenAI:c0dc876e",
       "section": "news",
       "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
       "url": "https://openai.com/index/chatgpt-financial-services-updates",
@@ -742,7 +740,7 @@
       "publishedAt": "Tue, 22 Dec 2026 19:00:00"
     },
     {
-      "id": "rss:OpenAI:948d09ad",
+      "id": "rss:OpenAI:f752de90",
       "section": "news",
       "title": "An update on OpenAI’s approach to safety cases",
       "url": "https://openai.com/index/openai-safety-cases-update",
@@ -762,7 +760,7 @@
       "publishedAt": "Tue, 22 Dec 2026 12:00:00"
     },
     {
-      "id": "rss:Google DeepMind:95369930",
+      "id": "rss:Google DeepMind:6b5ce838",
       "section": "news",
       "title": "Dedicated cryptanalysis safeguards for Gemini",
       "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
@@ -782,7 +780,7 @@
       "publishedAt": "Sun, 27 Dec 2026 14:50:31"
     },
     {
-      "id": "rss:Google DeepMind:8e71ba90",
+      "id": "rss:Google DeepMind:b9112a0d",
       "section": "news",
       "title": "Bringing real-time security oversight to AI agents",
       "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
@@ -802,7 +800,7 @@
       "publishedAt": "Tue, 22 Dec 2026 14:02:46"
     },
     {
-      "id": "rss:Google DeepMind:b7a7a412",
+      "id": "rss:Google DeepMind:4d14706",
       "section": "news",
       "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
       "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
@@ -822,7 +820,7 @@
       "publishedAt": "Wed, 16 Dec 2026 20:03:38"
     },
     {
-      "id": "rss:Google DeepMind:b7091c48",
+      "id": "rss:Google DeepMind:a908abd9",
       "section": "news",
       "title": "Advancing frontier cyber defense with Gemini Titanium",
       "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
@@ -842,7 +840,7 @@
       "publishedAt": "Wed, 16 Dec 2026 16:00:35"
     },
     {
-      "id": "rss:Hugging Face Blog:d757e901",
+      "id": "rss:Hugging Face Blog:f0a187fd",
       "section": "news",
       "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
       "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
@@ -862,7 +860,7 @@
       "publishedAt": "Mon, 21 Dec 2026 18:12:39"
     },
     {
-      "id": "rss:Hugging Face Blog:5409dcb7",
+      "id": "rss:Hugging Face Blog:299c316e",
       "section": "news",
       "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
       "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
@@ -882,7 +880,7 @@
       "publishedAt": "Mon, 21 Dec 2026 17:08:49"
     },
     {
-      "id": "rss:Hugging Face Blog:a392d593",
+      "id": "rss:Hugging Face Blog:7da912c4",
       "section": "news",
       "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
       "url": "https://huggingface.co/blog/qwen4-harness-adapters",
@@ -903,7 +901,7 @@
       "publishedAt": "Fri, 18 Dec 2026 00:00:00"
     },
     {
-      "id": "rss:Hugging Face Blog:ebd486db",
+      "id": "rss:Hugging Face Blog:cbb20537",
       "section": "news",
       "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
       "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
