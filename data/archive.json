@@ -1,5 +1,12 @@
 [
   {
+    "snapshotId": "2027-01-02_1629",
+    "updatedAtCst": "2027-01-02 16:29:39 CST",
+    "slotLabel": "午后报 (16:00)",
+    "total": 44,
+    "file": "data/snapshots/2027-01-02_1629.json"
+  },
+  {
     "snapshotId": "2027-01-02_0823",
     "updatedAtCst": "2027-01-02 08:23:02 CST",
     "slotLabel": "早报 (08:00)",
@@ -159,12 +166,5 @@
     "slotLabel": "早报 (08:00)",
     "total": 40,
     "file": "data/snapshots/2026-12-26_0029.json"
-  },
-  {
-    "snapshotId": "2026-12-25_2328",
-    "updatedAtCst": "2026-12-25 23:28:20 CST",
-    "slotLabel": "零点报 (00:00)",
-    "total": 44,
-    "file": "data/snapshots/2026-12-25_2328.json"
   }
 ]
